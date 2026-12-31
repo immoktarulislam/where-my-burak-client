@@ -1,0 +1,23 @@
+import type { Metadata } from 'next';
+import type { ReactNode } from 'react';
+import './globals.css';
+import { Providers } from '@/lib/providers';
+
+export const metadata: Metadata = {
+  title: {
+    default: 'SmartBus | Live Bus Tracking',
+    template: '%s | SmartBus',
+  },
+  description:
+    'SmartBus (where-my-burak) lets passengers find routes, follow buses live on a map and check estimated arrival times.',
+};
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    <html lang="en">
+      <body>
+        <Providers>{children}</Providers>
+      </body>
+    </html>
+  );
+}
