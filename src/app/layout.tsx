@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import './globals.css';
 import { Providers } from '@/lib/providers';
+import { THEME_INIT_SCRIPT } from '@/lib/theme';
 
 export const metadata: Metadata = {
   title: {
@@ -9,12 +10,15 @@ export const metadata: Metadata = {
     template: '%s | SmartBus',
   },
   description:
-    'SmartBus (where-my-burak) lets passengers find routes, follow buses live on a map and check estimated arrival times.',
+    'SmartBus (where-my-burak) lets passengers in Kolkata and Howrah find routes, follow buses live on a map and check estimated arrival times.',
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body>
         <Providers>{children}</Providers>
       </body>
