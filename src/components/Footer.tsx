@@ -5,7 +5,7 @@ export default function Footer() {
     <footer className="footer">
       <div className="container footer-inner">
         <div>
-          <strong>SmartBus</strong> · where-my-burak · Local MVP
+          <strong>SmartBus</strong> · where-my-burak · Kolkata &amp; Howrah
         </div>
         <div className="footer-links">
           <Link href="/search">Find a route</Link>

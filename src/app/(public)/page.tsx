@@ -64,7 +64,7 @@ export default function HomePage() {
             </span>
             <h1>Know where your bus is, before you leave.</h1>
             <p>
-              Search routes, follow active buses on the map and check estimated arrival times. SmartBus keeps passengers,
+              Search Kolkata and Howrah routes, follow active buses on the map and check estimated arrival times. SmartBus keeps passengers,
               drivers and dispatchers on the same page.
             </p>
             <form className="hero-search" onSubmit={submit}>
