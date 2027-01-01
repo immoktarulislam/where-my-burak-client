@@ -24,7 +24,7 @@ interface RouteForm {
   stops: StopRow[];
 }
 
-const emptyRow: StopRow = { name: '', lng: '90.40', lat: '23.76' };
+const emptyRow: StopRow = { name: '', lng: '88.36', lat: '22.57' };
 const emptyForm: RouteForm = {
   routeNumber: '',
   routeName: '',
@@ -224,15 +224,15 @@ export default function AdminRoutesPage() {
             </div>
             <div className="field">
               <label htmlFor="route-name">Route name</label>
-              <input id="route-name" required value={form.routeName} onChange={(e) => setForm({ ...form, routeName: e.target.value })} placeholder="Mirpur - Motijheel" />
+              <input id="route-name" required value={form.routeName} onChange={(e) => setForm({ ...form, routeName: e.target.value })} placeholder="Amta - Dharmatala" />
             </div>
             <div className="field">
               <label htmlFor="route-start">Start point</label>
-              <input id="route-start" required value={form.startPoint} onChange={(e) => setForm({ ...form, startPoint: e.target.value })} placeholder="Mirpur 10" />
+              <input id="route-start" required value={form.startPoint} onChange={(e) => setForm({ ...form, startPoint: e.target.value })} placeholder="Amta" />
             </div>
             <div className="field">
               <label htmlFor="route-end">End point</label>
-              <input id="route-end" required value={form.endPoint} onChange={(e) => setForm({ ...form, endPoint: e.target.value })} placeholder="Motijheel" />
+              <input id="route-end" required value={form.endPoint} onChange={(e) => setForm({ ...form, endPoint: e.target.value })} placeholder="Dharmatala" />
             </div>
           </div>
 
