@@ -26,7 +26,7 @@ export interface MapViewProps {
   onMarkerClick?: (id: string) => void;
 }
 
-const DEFAULT_CENTER: [number, number] = [23.7806, 90.4074];
+const DEFAULT_CENTER: [number, number] = [22.5726, 88.3639];
 const escapeHtml = (value: string) =>
   value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
