@@ -4,6 +4,13 @@ Next.js 16 (App Router) + TypeScript + React 19 web app for SmartBus passengers,
 
 ## Features
 
+**Responsive web app (mobile / tablet / desktop)**
+- Fluid layouts for every public, driver and admin page: multi-column grids collapse progressively (4 → 2 → 1 columns), split map/list views stack on tablets, and the hero search stacks on phones.
+- Collapsible mobile navigation menu (≤900px) with active-route highlighting, account actions and login/sign-up shortcuts; the desktop navbar is unchanged above 900px.
+- Admin sidebar becomes a wrapping top navigation below 980px; admin data tables turn into labelled cards on phones (≤760px) and remain horizontally scrollable at in-between widths.
+- Viewport-capped map heights on small screens, full-width filters and modal form fields, single-column stop rows in the route editor, and 16px inputs on phones to avoid iOS zoom.
+- Explicit `viewport` metadata (`device-width`, `viewportFit: cover`) in the root layout.
+
 **Appearance & localization**
 - Dark mode / light mode toggle (Sun/Moon button) in the public navbar and admin sidebar; the choice is saved in `localStorage` (`smartbus-theme`) and applied before hydration so there is no flash. Defaults to the OS colour scheme on first visit.
 - Dark-aware design tokens in `globals.css`, themed Leaflet popups/zoom controls and a dark map tile filter.

@@ -486,7 +486,7 @@ export default function DriverPage() {
                     <p className="muted small" style={{ marginBottom: 8 }}>
                       Use this when the browser has no GPS. Coordinates must be inside the active route corridor to avoid deviation warnings.
                     </p>
-                    <div className="row">
+                    <div className="row driver-manual-row">
                       <div className="field" style={{ flex: 1, minWidth: 130 }}>
                         <label htmlFor="manual-lat">Latitude</label>
                         <input id="manual-lat" value={manualLat} onChange={(e) => setManualLat(e.target.value)} />

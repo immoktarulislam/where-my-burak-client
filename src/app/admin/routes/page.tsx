@@ -186,18 +186,18 @@ export default function AdminRoutesPage() {
                 const id = route._id || route.id || '';
                 return (
                   <tr key={id}>
-                    <td>
+                    <td data-label="Route">
                       <strong><span className="route-number" style={{ marginRight: 7 }}>{route.routeNumber}</span>{route.routeName}</strong>
                     </td>
-                    <td>{route.startPoint} → {route.endPoint}</td>
-                    <td>
+                    <td data-label="Start → End">{route.startPoint} → {route.endPoint}</td>
+                    <td data-label="Stops">
                       <div className="pill-list">
                         {route.stops.slice(0, 4).map((s) => <span key={s.sequence} className="pill">{s.sequence}. {s.name}</span>)}
                         {route.stops.length > 4 && <span className="pill">+{route.stops.length - 4}</span>}
                       </div>
                     </td>
-                    <td>{route.isActive ? <StatusBadge status="active" label="Active" /> : <StatusBadge status="inactive" />}</td>
-                    <td>
+                    <td data-label="Status">{route.isActive ? <StatusBadge status="active" label="Active" /> : <StatusBadge status="inactive" />}</td>
+                    <td data-label="Actions">
                       <div className="table-actions">
                         <button type="button" className="btn btn-outline btn-sm" onClick={() => openEdit(route)}><Pencil size={13} /> Edit</button>
                         <Link href={`/routes/${id}`} className="btn btn-ghost btn-sm"><ExternalLink size={13} /> View</Link>
@@ -248,16 +248,16 @@ export default function AdminRoutesPage() {
           </div>
           <div className="stack" style={{ gap: 8 }}>
             {form.stops.map((row, index) => (
-              <div key={index} className="row" style={{ alignItems: 'flex-end', flexWrap: 'nowrap' }}>
-                <div className="field" style={{ flex: 2, minWidth: 110 }}>
+              <div key={index} className="stop-row">
+                <div className="field stop-name-field">
                   <label htmlFor={`stop-name-${index}`}>Stop {index + 1} name</label>
                   <input id={`stop-name-${index}`} required value={row.name} onChange={(e) => updateStop(index, { name: e.target.value })} placeholder="Stop name" />
                 </div>
-                <div className="field" style={{ flex: 1, minWidth: 85 }}>
+                <div className="field stop-coord-field">
                   <label htmlFor={`stop-lng-${index}`}>Longitude</label>
                   <input id={`stop-lng-${index}`} required inputMode="decimal" value={row.lng} onChange={(e) => updateStop(index, { lng: e.target.value })} />
                 </div>
-                <div className="field" style={{ flex: 1, minWidth: 85 }}>
+                <div className="field stop-coord-field">
                   <label htmlFor={`stop-lat-${index}`}>Latitude</label>
                   <input id={`stop-lat-${index}`} required inputMode="decimal" value={row.lat} onChange={(e) => updateStop(index, { lat: e.target.value })} />
                 </div>

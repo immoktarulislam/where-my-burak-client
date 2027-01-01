@@ -176,7 +176,7 @@ export default function AdminLiveMapPage() {
             ) : items.length === 0 ? (
               <div className="empty">No active trips right now.</div>
             ) : (
-              <div className="map-side-list" style={{ maxHeight: 'calc(100vh - 310px)' }}>
+              <div className="map-side-list fleet-list">
                 {items.map((trip) => {
                   const stale = !trip.location || isLocationStale(trip.location.recordedAt);
                   return (

@@ -156,13 +156,13 @@ export default function AdminUsersPage() {
                 const isSelf = item.id === user?.id;
                 return (
                   <tr key={item.id}>
-                    <td><strong>{item.name}</strong>{isSelf ? <span className="badge badge-info" style={{ marginLeft: 6 }}>You</span> : null}</td>
-                    <td>{item.email}</td>
-                    <td><span className="pill">{roleLabel(item.role)}</span></td>
-                    <td>{item.phone || '—'}</td>
-                    <td><StatusBadge status={item.isActive ? 'active' : 'inactive'} label={item.isActive ? 'Active' : 'Inactive'} /></td>
-                    <td className="small">{formatDateTime(item.createdAt)}</td>
-                    <td>
+                    <td data-label="Name"><strong>{item.name}</strong>{isSelf ? <span className="badge badge-info" style={{ marginLeft: 6 }}>You</span> : null}</td>
+                    <td data-label="Email">{item.email}</td>
+                    <td data-label="Role"><span className="pill">{roleLabel(item.role)}</span></td>
+                    <td data-label="Phone">{item.phone || '—'}</td>
+                    <td data-label="Status"><StatusBadge status={item.isActive ? 'active' : 'inactive'} label={item.isActive ? 'Active' : 'Inactive'} /></td>
+                    <td data-label="Created" className="small">{formatDateTime(item.createdAt)}</td>
+                    <td data-label="Actions">
                       <button
                         type="button"
                         className={`btn btn-sm ${item.isActive ? 'btn-danger' : 'btn-primary'}`}
@@ -200,10 +200,10 @@ export default function AdminUsersPage() {
               <tbody>
                 {(auditLogs.data?.items || []).map((row) => (
                   <tr key={row._id}>
-                    <td className="mono small">{row.action}</td>
-                    <td className="small">{row.actorId && typeof row.actorId === 'object' ? `${row.actorId.name || '—'} (${roleLabel(row.actorId.role)})` : '—'}</td>
-                    <td className="small">{row.entity || '—'}</td>
-                    <td className="small">{formatDateTime(row.createdAt)}</td>
+                    <td data-label="Action" className="mono small">{row.action}</td>
+                    <td data-label="Actor" className="small">{row.actorId && typeof row.actorId === 'object' ? `${row.actorId.name || '—'} (${roleLabel(row.actorId.role)})` : '—'}</td>
+                    <td data-label="Entity" className="small">{row.entity || '—'}</td>
+                    <td data-label="When" className="small">{formatDateTime(row.createdAt)}</td>
                   </tr>
                 ))}
               </tbody>

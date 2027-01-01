@@ -160,18 +160,18 @@ export default function AdminTripsPage() {
             <tbody>
               {trips.data?.items.map((trip) => (
                 <tr key={trip.id}>
-                  <td><strong>{trip.route?.routeNumber}</strong> · {trip.route?.routeName}</td>
-                  <td>{trip.bus?.busNumber}</td>
-                  <td>
+                  <td data-label="Route"><strong>{trip.route?.routeNumber}</strong> · {trip.route?.routeName}</td>
+                  <td data-label="Bus">{trip.bus?.busNumber}</td>
+                  <td data-label="Driver">
                     {trip.driver?.name || '—'}
                     {trip.driver?.email && <div className="muted small">{trip.driver.email}</div>}
                   </td>
-                  <td>{formatDateTime(trip.scheduledStartAt)}</td>
-                  <td className="small">
+                  <td data-label="Scheduled start">{formatDateTime(trip.scheduledStartAt)}</td>
+                  <td data-label="Started / Ended" className="small">
                     {trip.startedAt ? formatTime(trip.startedAt) : '—'} / {trip.endedAt ? formatTime(trip.endedAt) : '—'}
                   </td>
-                  <td><StatusBadge status={trip.status} /></td>
-                  <td>
+                  <td data-label="Status"><StatusBadge status={trip.status} /></td>
+                  <td data-label="Actions">
                     {trip.status === 'scheduled' ? (
                       <div className="table-actions">
                         <button type="button" className="btn btn-outline btn-sm" onClick={() => openEdit(trip)}><Pencil size={13} /> Edit</button>

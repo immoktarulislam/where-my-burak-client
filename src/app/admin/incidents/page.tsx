@@ -79,9 +79,9 @@ export default function AdminIncidentsPage() {
             <tbody>
               {items.map((incident) => (
                 <tr key={incident._id}>
-                  <td><strong style={{ textTransform: 'capitalize' }}>{incident.type}</strong></td>
-                  <td style={{ maxWidth: 360 }}>{incident.description}</td>
-                  <td className="small">
+                  <td data-label="Type"><strong style={{ textTransform: 'capitalize' }}>{incident.type}</strong></td>
+                  <td data-label="Description" style={{ maxWidth: 360 }}>{incident.description}</td>
+                  <td data-label="Trip" className="small">
                     {typeof incident.tripId === 'object' && incident.tripId ? (
                       <>
                         <span className="mono">…{incident.tripId._id.slice(-6)}</span>
@@ -91,9 +91,9 @@ export default function AdminIncidentsPage() {
                       <span className="mono">…{String(incident.tripId).slice(-6)}</span>
                     )}
                   </td>
-                  <td className="small">{formatDateTime(incident.createdAt)}</td>
-                  <td><StatusBadge status={incident.status} /></td>
-                  <td>
+                  <td data-label="Reported" className="small">{formatDateTime(incident.createdAt)}</td>
+                  <td data-label="Status"><StatusBadge status={incident.status} /></td>
+                  <td data-label="Update status">
                     <select
                       className="input"
                       style={{ padding: '6px 8px', fontSize: '0.8rem', minWidth: 130 }}

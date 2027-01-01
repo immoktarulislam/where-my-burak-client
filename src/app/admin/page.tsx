@@ -170,11 +170,11 @@ export default function AdminDashboardPage() {
             <tbody>
               {d.recentTrips.map((trip) => (
                 <tr key={trip.id}>
-                  <td><strong>{trip.route?.routeNumber}</strong> · {trip.route?.routeName}</td>
-                  <td>{trip.bus?.busNumber}</td>
-                  <td>{trip.driver?.name || '—'}</td>
-                  <td>{formatDateTime(trip.scheduledStartAt)}</td>
-                  <td><StatusBadge status={trip.status} /></td>
+                  <td data-label="Route"><strong>{trip.route?.routeNumber}</strong> · {trip.route?.routeName}</td>
+                  <td data-label="Bus">{trip.bus?.busNumber}</td>
+                  <td data-label="Driver">{trip.driver?.name || '—'}</td>
+                  <td data-label="Scheduled start">{formatDateTime(trip.scheduledStartAt)}</td>
+                  <td data-label="Status"><StatusBadge status={trip.status} /></td>
                 </tr>
               ))}
             </tbody>

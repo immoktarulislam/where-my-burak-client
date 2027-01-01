@@ -161,17 +161,17 @@ export default function AdminBusesPage() {
             <tbody>
               {buses.data?.items.map((bus) => (
                 <tr key={bus._id}>
-                  <td><strong>{bus.busNumber}</strong></td>
-                  <td className="mono">{bus.registrationNumber}</td>
-                  <td>{bus.busType}</td>
-                  <td>{bus.capacity}</td>
-                  <td>
+                  <td data-label="Bus"><strong>{bus.busNumber}</strong></td>
+                  <td data-label="Registration" className="mono">{bus.registrationNumber}</td>
+                  <td data-label="Type">{bus.busType}</td>
+                  <td data-label="Capacity">{bus.capacity}</td>
+                  <td data-label="Amenities">
                     <div className="pill-list">
                       {bus.amenities.length === 0 ? <span className="muted small">—</span> : bus.amenities.map((a) => <span key={a} className="pill">{a}</span>)}
                     </div>
                   </td>
-                  <td><StatusBadge status={bus.status} /></td>
-                  <td>
+                  <td data-label="Status"><StatusBadge status={bus.status} /></td>
+                  <td data-label="Actions">
                     <div className="table-actions">
                       <button type="button" className="btn btn-outline btn-sm" onClick={() => openEdit(bus)}><Pencil size={13} /> Edit</button>
                       <button type="button" className={`btn btn-sm ${bus.status === 'inactive' ? 'btn-primary' : 'btn-danger'}`} onClick={() => void toggleActive(bus)}>

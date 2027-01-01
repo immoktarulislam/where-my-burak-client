@@ -213,15 +213,15 @@ export default function AdminDriversPage() {
                 const u = driverUser(driver);
                 return (
                   <tr key={driver._id}>
-                    <td>
+                    <td data-label="Driver">
                       <strong>{u.name}</strong>
                       <div className="muted small">{u.email}</div>
                     </td>
-                    <td>{driver.phone || u.phone || '—'}</td>
-                    <td className="mono">{driver.licenseNumber}</td>
-                    <td>{formatDateTime(driver.licenseExpiry)}</td>
-                    <td><StatusBadge status={driver.employmentStatus} /></td>
-                    <td>
+                    <td data-label="Contact">{driver.phone || u.phone || '—'}</td>
+                    <td data-label="License" className="mono">{driver.licenseNumber}</td>
+                    <td data-label="License expiry">{formatDateTime(driver.licenseExpiry)}</td>
+                    <td data-label="Employment"><StatusBadge status={driver.employmentStatus} /></td>
+                    <td data-label="Actions">
                       <button type="button" className="btn btn-outline btn-sm" onClick={() => openEdit(driver)}>
                         <Pencil size={13} /> Edit
                       </button>
