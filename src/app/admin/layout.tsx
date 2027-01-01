@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '@/lib/auth-context';
 import { roleLabel } from '@/lib/format';
+import ThemeToggle from '@/components/ThemeToggle';
 
 const links = [
   { href: '/admin', label: 'Dashboard', icon: BarChart3 },
@@ -93,6 +94,10 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
             <span className="badge badge-info" style={{ marginTop: 6 }}>{roleLabel(user.role)}</span>
           </div>
           <div className="admin-nav">
+            <div className="row-between" style={{ padding: '2px 4px' }}>
+              <span className="small muted">Theme</span>
+              <ThemeToggle />
+            </div>
             <Link href="/"><Home size={16} /> Public site</Link>
             <button type="button" className="btn btn-ghost btn-sm" style={{ justifyContent: 'flex-start' }} onClick={() => void logout()}>
               <LogOut size={15} /> Logout
