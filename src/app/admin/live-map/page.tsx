@@ -159,7 +159,7 @@ export default function AdminLiveMapPage() {
           <MapViewClient
             height="calc(100vh - 220px)"
             markers={markers}
-            center={selectedCoords ?? [23.7806, 90.4074]}
+            center={selectedCoords ?? [22.5726, 88.3639]}
             zoom={selectedTrip ? 14 : 12}
             fitToMarkers={!selectedTrip && markers.length > 0}
             fitKey={`fleet-${markers.length > 0 ? 'ready' : 'empty'}`}
