@@ -61,7 +61,7 @@ export default function RegisterPage() {
           </div>
           <div className="field">
             <label htmlFor="reg-phone">Phone (optional)</label>
-            <input id="reg-phone" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+8801…" />
+            <input id="reg-phone" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+91…" />
           </div>
           <div className="field">
             <label htmlFor="reg-password">Password (min 8 characters)</label>

@@ -196,7 +196,7 @@ export default function AdminBusesPage() {
             </div>
             <div className="field">
               <label htmlFor="bus-reg">Registration number</label>
-              <input id="bus-reg" required value={form.registrationNumber} onChange={(e) => setForm({ ...form, registrationNumber: e.target.value })} placeholder="DHA GA 11-104" />
+              <input id="bus-reg" required value={form.registrationNumber} onChange={(e) => setForm({ ...form, registrationNumber: e.target.value })} placeholder="WB 11A 1104" />
             </div>
             <div className="field">
               <label htmlFor="bus-type">Bus type</label>

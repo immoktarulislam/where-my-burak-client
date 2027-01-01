@@ -278,7 +278,7 @@ export default function AdminDriversPage() {
           <div className="form-grid">
             <div className="field">
               <label htmlFor="driver-license">License number</label>
-              <input id="driver-license" required value={form.licenseNumber} onChange={(e) => setForm({ ...form, licenseNumber: e.target.value })} placeholder="DHA-1234" />
+              <input id="driver-license" required value={form.licenseNumber} onChange={(e) => setForm({ ...form, licenseNumber: e.target.value })} placeholder="WB-1234" />
             </div>
             <div className="field">
               <label htmlFor="driver-expiry">License expiry</label>
@@ -286,7 +286,7 @@ export default function AdminDriversPage() {
             </div>
             <div className="field">
               <label htmlFor="driver-phone">Phone</label>
-              <input id="driver-phone" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} placeholder="+8801…" />
+              <input id="driver-phone" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} placeholder="+91…" />
             </div>
             <div className="field">
               <label htmlFor="driver-employment">Employment status</label>
