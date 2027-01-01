@@ -1,8 +1,14 @@
 # SmartBus Client (`where-my-burak`)
 
-Next.js 16 (App Router) + TypeScript + React 19 web app for SmartBus passengers, drivers and operations staff.
+Next.js 16 (App Router) + TypeScript + React 19 web app for SmartBus passengers, drivers and operations staff, localized for Kolkata and Howrah, West Bengal.
 
 ## Features
+
+**Appearance & localization**
+- Dark mode / light mode toggle (Sun/Moon button) in the public navbar and admin sidebar; the choice is saved in `localStorage` (`smartbus-theme`) and applied before hydration so there is no flash. Defaults to the OS colour scheme on first visit.
+- Dark-aware design tokens in `globals.css`, themed Leaflet popups/zoom controls and a dark map tile filter.
+- Maps default to Kolkata (`22.5726, 88.3639`); driver manual GPS, admin route stop defaults, placeholders and copy reference Kolkata / Howrah localities.
+- Seeded network lists 11 routes across Howrah district and Kolkata: Muchighata–Korunamoyee, Amta–Dharmatala, Amta–Airport, Amta–Sankrail, Amta–New Town, Amta–Uluberia, Amta–Mukundopur, Jhikhira–Howrah, Dehivursut–Howrah, Narit–Howrah and Udoinarayanpur–New Town.
 
 **Passenger**
 - Home with hero search, live network map and active trip list.
@@ -64,13 +70,13 @@ src/app/(public)/         home, live, search, routes, routes/[routeId], tracking
                           login, register, driver, notifications, favorites
 src/app/admin/            layout + dashboard, live-map, buses, drivers, routes, trips,
                           users, incidents, reports
-src/components/           Navbar, Footer, MapView (Leaflet/OpenStreetMap), Modal, StatusBadge
+src/components/           Navbar, Footer, ThemeToggle, MapView (Leaflet/OpenStreetMap), Modal, StatusBadge
 src/hooks/useLiveTrips.ts live query + Socket.IO room joins/cache updates
-src/lib/                  api client, auth context, providers, socket singleton, types, format helpers
+src/lib/                  api client, auth context, providers, theme helpers, socket singleton, types, format helpers
 ```
 
 ## Map & realtime notes
 
-- Maps use Leaflet + OpenStreetMap tiles (no API key required locally); bus markers are CSS `divIcon` pins so no image assets are needed.
+- Maps use Leaflet + OpenStreetMap tiles (no API key required locally); bus markers are CSS `divIcon` pins so no image assets are needed. The default map center is Kolkata (`22.5726, 88.3639`); dark mode applies a CSS filter to the tile pane and themed popups/controls.
 - Anonymous visitors poll REST every 6–15s. Signed-in users get Socket.IO updates; the server still authorizes every room join and location payload.
 - All timestamps are rendered in the browser’s local timezone. ETA values always show an “estimated” note.
