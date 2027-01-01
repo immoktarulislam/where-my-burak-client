@@ -60,8 +60,21 @@ Demo accounts are listed on the login page (Super Admin, Dispatcher, two Drivers
 | `NEXT_PUBLIC_API_URL` | `http://localhost:5000` | API + Socket.IO origin |
 | `NEXT_PUBLIC_SITE_URL` | `http://localhost:3000` | Public URL of this app |
 | `NEXT_PUBLIC_GOOGLE_AUTH` | `false` | Reserved toggle; not required locally |
+| `NEXT_PUBLIC_SOCKET_ENABLED` | `true` | Set `false` on Vercel Functions (REST polling instead of Socket.IO) |
 
 `.env.local` is git-ignored because this workspace’s pre-existing copy contains a Vercel token. Never commit real secrets.
+
+## Deploying to Vercel
+
+```powershell
+vercel link --project where-my-burak-client
+vercel env add NEXT_PUBLIC_API_URL production --value "https://where-my-burak-server.vercel.app" --yes
+vercel env add NEXT_PUBLIC_SITE_URL production --value "https://where-my-burak-client.vercel.app" --yes
+vercel env add NEXT_PUBLIC_SOCKET_ENABLED production --value "false" --yes
+vercel deploy --prod --yes
+```
+
+Production deployment: https://where-my-burak-client.vercel.app (API: https://where-my-burak-server.vercel.app). On Vercel, Socket.IO is disabled because Functions are not long-lived; the UI automatically polls REST and the Driver Console uses the REST location fallback.
 
 ## Structure
 
