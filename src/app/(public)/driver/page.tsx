@@ -90,8 +90,8 @@ export default function DriverPage() {
   const [lastSendError, setLastSendError] = useState('');
   const [sendCount, setSendCount] = useState(0);
   const [lastPosition, setLastPosition] = useState<[number, number] | null>(null);
-  const [manualLat, setManualLat] = useState('23.7655');
-  const [manualLng, setManualLng] = useState('90.3930');
+  const [manualLat, setManualLat] = useState('22.5839');
+  const [manualLng, setManualLng] = useState('88.3425');
   const [incidentType, setIncidentType] = useState('traffic');
   const [incidentDesc, setIncidentDesc] = useState('');
   const [incidentBusy, setIncidentBusy] = useState(false);
@@ -518,7 +518,7 @@ export default function DriverPage() {
                     </div>
                     <div className="field">
                       <label htmlFor="incident-desc">Description</label>
-                      <textarea id="incident-desc" required minLength={3} value={incidentDesc} onChange={(e) => setIncidentDesc(e.target.value)} placeholder="What happened? e.g. heavy traffic near Farmgate" />
+                      <textarea id="incident-desc" required minLength={3} value={incidentDesc} onChange={(e) => setIncidentDesc(e.target.value)} placeholder="What happened? e.g. heavy traffic near Howrah Station" />
                     </div>
                     <button type="submit" className="btn btn-warn" disabled={incidentBusy} style={{ alignSelf: 'flex-start' }}>
                       {incidentBusy ? 'Sending…' : 'Send incident report'}
