@@ -54,7 +54,7 @@ export default function LivePage() {
         <div className="page-head" style={{ marginBottom: 0 }}>
           <div>
             <h1 style={{ fontSize: '2rem' }}>Live bus map</h1>
-            <p>All active trips on the SmartBus network. Estimated arrival times are marked as estimates.</p>
+            <p>All active trips on the Kolkata and Howrah network. Estimated arrival times are marked as estimates.</p>
           </div>
           <div className="row">
             <span className="badge badge-success"><Radio size={11} /> {online} online</span>
@@ -74,7 +74,7 @@ export default function LivePage() {
             <MapViewClient
               height="calc(100vh - 230px)"
               markers={markers}
-              center={selectedCoords ?? [23.7806, 90.4074]}
+              center={selectedCoords ?? [22.5726, 88.3639]}
               zoom={selectedTrip ? 14 : 12}
               fitToMarkers={!selectedTrip && markers.length > 0}
               fitKey={`live-${markers.length > 0 ? 'ready' : 'empty'}`}
