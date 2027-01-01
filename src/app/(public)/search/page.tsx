@@ -101,7 +101,7 @@ function SearchContent() {
                 style={{ paddingLeft: 36 }}
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="e.g. R1, Airport, Farmgate, Dhanmondi"
+                placeholder="e.g. R1, Airport, Amta, Howrah"
                 aria-label="Search routes or stops"
               />
             </div>
@@ -156,7 +156,7 @@ function SearchContent() {
             <div className="alert alert-error">{errorMessage(routes.error)}</div>
           ) : (routes.data?.items.length || 0) === 0 ? (
             <div className="empty">
-              No routes matched “{search}”. Try a route number like <strong>R1</strong> or a stop name like <strong>Airport</strong>.
+              No routes matched “{search}”. Try a route number like <strong>R1</strong> or a stop name like <strong>Howrah</strong>.
             </div>
           ) : (
             <div className="grid grid-3">
