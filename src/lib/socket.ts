@@ -6,9 +6,12 @@ import { API_BASE } from './api';
 let socket: Socket | null = null;
 let socketToken: string | null = null;
 
+/** Socket.IO is disabled when the API is deployed as Vercel Functions; REST polling takes over. */
+const SOCKET_ENABLED = process.env.NEXT_PUBLIC_SOCKET_ENABLED !== 'false';
+
 export function getSocket(token: string): Socket {
   if (socket && socketToken === token) {
-    if (!socket.connected) socket.connect();
+    if (SOCKET_ENABLED && !socket.connected) socket.connect();
     return socket;
   }
   if (socket) {
@@ -19,9 +22,10 @@ export function getSocket(token: string): Socket {
   socket = io(API_BASE, {
     auth: { token },
     transports: ['websocket', 'polling'],
-    reconnection: true,
+    autoConnect: SOCKET_ENABLED,
+    reconnection: SOCKET_ENABLED,
     reconnectionDelay: 1500,
-    reconnectionAttempts: Infinity,
+    reconnectionAttempts: SOCKET_ENABLED ? Infinity : 0,
   });
   return socket;
 }

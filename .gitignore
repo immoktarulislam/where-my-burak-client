@@ -8,3 +8,7 @@ build/
 *.log
 *.tsbuildinfo
 next-env.d.ts
+.vercel/
+
+.vercel
+.env*

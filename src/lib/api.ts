@@ -65,7 +65,7 @@ export async function api<T>(path: string, options: ApiOptions = {}): Promise<T>
     });
   } catch (error) {
     if ((error as Error)?.name === 'AbortError') throw error;
-    throw new ApiError(0, 'Cannot reach the SmartBus API. Is the server running on localhost:5000?', 'NETWORK_ERROR');
+    throw new ApiError(0, `Cannot reach the SmartBus API at ${API_BASE}. Please try again.`, 'NETWORK_ERROR');
   }
 
   let json: any = null;
