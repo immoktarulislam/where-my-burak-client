@@ -18,8 +18,84 @@
   --info-soft: #dbeafe;
   --warn: #b45309;
   --warn-soft: #fef3c7;
+  --on-primary: #ffffff;
   --radius: 14px;
   --shadow: 0 1px 2px rgba(15, 31, 46, 0.05), 0 8px 24px rgba(15, 31, 46, 0.06);
+
+  /* Theme-aware surfaces & text used by components */
+  --text-strong: #334155;
+  --text-soft: #475569;
+  --input-bg: #ffffff;
+  --input-border: #cbd5e1;
+  --table-hover: #fafcfc;
+  --navbar-bg: rgba(255, 255, 255, 0.94);
+  --modal-bg: #ffffff;
+  --map-shell-bg: #dfe8e6;
+  --map-loading-bg: #e8f0ef;
+  --pin-border: #ffffff;
+  --timeline-dot-bg: #ffffff;
+  --track-bg: #e8eef1;
+  --spinner-track: #dbe4e8;
+  --empty-border: #cbd5e1;
+  --muted-badge-bg: #eef2f6;
+  --muted-badge-ink: #475569;
+  --danger-ink: #991b1b;
+  --danger-border: #fecaca;
+  --danger-soft-hover: #fecaca;
+  --success-ink: #166534;
+  --success-border: #bbf7d0;
+  --info-ink: #1e40af;
+  --info-border: #bfdbfe;
+  --warn-border: #fde68a;
+}
+
+[data-theme='dark'] {
+  --bg: #0a1120;
+  --surface: #111a2b;
+  --surface-2: #162238;
+  --ink: #e6edf5;
+  --muted: #94a3b8;
+  --line: #243248;
+  --primary: #2dd4bf;
+  --primary-dark: #7ff0e2;
+  --primary-soft: rgba(45, 212, 191, 0.14);
+  --accent: #fbbf24;
+  --accent-soft: rgba(251, 191, 36, 0.16);
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.16);
+  --success: #4ade80;
+  --success-soft: rgba(74, 222, 128, 0.14);
+  --info: #60a5fa;
+  --info-soft: rgba(96, 165, 250, 0.14);
+  --warn: #fbbf24;
+  --warn-soft: rgba(251, 191, 36, 0.14);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35);
+  --on-primary: #042f2e;
+
+  --text-strong: #dbe6f3;
+  --text-soft: #b6c4d8;
+  --input-bg: #0d1728;
+  --input-border: #334155;
+  --table-hover: #142033;
+  --navbar-bg: rgba(10, 17, 32, 0.9);
+  --modal-bg: #111a2b;
+  --map-shell-bg: #0f1a2c;
+  --map-loading-bg: #162238;
+  --pin-border: #0a1120;
+  --timeline-dot-bg: #111a2b;
+  --track-bg: #1e293b;
+  --spinner-track: #334155;
+  --empty-border: #334155;
+  --muted-badge-bg: #1e293b;
+  --muted-badge-ink: #cbd5e1;
+  --danger-ink: #fca5a5;
+  --danger-border: rgba(248, 113, 113, 0.35);
+  --danger-soft-hover: rgba(248, 113, 113, 0.28);
+  --success-ink: #86efac;
+  --success-border: rgba(74, 222, 128, 0.35);
+  --info-ink: #93c5fd;
+  --info-border: rgba(96, 165, 250, 0.35);
+  --warn-border: rgba(251, 191, 36, 0.35);
 }
 
 * {
@@ -35,6 +111,7 @@ body {
 body {
   background: var(--bg);
   color: var(--ink);
+  transition: background-color 0.2s ease, color 0.2s ease;
   font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   font-size: 15px;
   line-height: 1.5;
@@ -170,7 +247,7 @@ p {
   position: sticky;
   top: 0;
   z-index: 1100;
-  background: rgba(255, 255, 255, 0.94);
+  background: var(--navbar-bg);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
 }
@@ -201,7 +278,7 @@ p {
   align-items: center;
   justify-content: center;
   background: var(--primary);
-  color: #fff;
+  color: var(--on-primary);
 }
 
 .brand-accent {
@@ -222,7 +299,7 @@ p {
   gap: 6px;
   padding: 8px 11px;
   border-radius: 9px;
-  color: #334155;
+  color: var(--text-strong);
   font-size: 0.9rem;
   font-weight: 600;
   text-decoration: none !important;
@@ -247,7 +324,7 @@ p {
   gap: 6px;
   font-size: 0.83rem;
   font-weight: 600;
-  color: #334155;
+  color: var(--text-strong);
   padding: 5px 8px;
   background: var(--surface-2);
   border: 1px solid var(--line);
@@ -272,7 +349,7 @@ p {
   border-radius: 9px;
   border: 1px solid transparent;
   background: transparent;
-  color: #334155;
+  color: var(--text-strong);
   cursor: pointer;
   text-decoration: none !important;
 }
@@ -336,7 +413,7 @@ p {
 
 .btn-primary {
   background: var(--primary);
-  color: #fff;
+  color: var(--on-primary);
 }
 
 .btn-primary:hover {
@@ -346,17 +423,17 @@ p {
 .btn-outline {
   border-color: var(--line);
   background: var(--surface);
-  color: #334155;
+  color: var(--text-strong);
 }
 
 .btn-outline:hover {
-  border-color: #cbd5e1;
+  border-color: var(--input-border);
   background: var(--surface-2);
 }
 
 .btn-ghost {
   background: transparent;
-  color: #334155;
+  color: var(--text-strong);
 }
 
 .btn-ghost:hover {
@@ -365,11 +442,11 @@ p {
 
 .btn-danger {
   background: var(--danger-soft);
-  color: #991b1b;
+  color: var(--danger-ink);
 }
 
 .btn-danger:hover {
-  background: #fecaca;
+  background: var(--danger-soft-hover);
 }
 
 .btn-warn {
@@ -378,7 +455,7 @@ p {
 }
 
 .btn-white {
-  background: #fff;
+  background: #ffffff;
   color: var(--primary-dark);
 }
 
@@ -491,8 +568,8 @@ p {
   border-radius: 9px;
   padding: 11px 13px;
   font: inherit;
-  background: #fff;
-  color: var(--ink);
+  background: #ffffff;
+  color: #0f1f2e;
   min-width: 0;
 }
 
@@ -579,13 +656,13 @@ p {
 }
 
 .badge-muted {
-  background: #eef2f6;
-  color: #475569;
+  background: var(--muted-badge-bg);
+  color: var(--text-soft);
 }
 
 .badge-danger {
   background: var(--danger-soft);
-  color: #b91c1c;
+  color: var(--danger-ink);
 }
 
 .badge-warn {
@@ -613,7 +690,7 @@ p {
 .field label {
   font-size: 0.8rem;
   font-weight: 700;
-  color: #334155;
+  color: var(--text-strong);
 }
 
 .field input,
@@ -622,11 +699,11 @@ p {
 .input {
   width: 100%;
   padding: 9px 11px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--input-border);
   border-radius: 9px;
   font: inherit;
   font-size: 0.9rem;
-  background: #fff;
+  background: var(--input-bg);
   color: var(--ink);
 }
 
@@ -667,11 +744,12 @@ p {
 .filters input,
 .filters select {
   padding: 8px 11px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--input-border);
   border-radius: 9px;
   font: inherit;
   font-size: 0.86rem;
-  background: #fff;
+  background: var(--input-bg);
+  color: var(--ink);
 }
 
 .filters input {
@@ -688,26 +766,26 @@ p {
 
 .alert-error {
   background: var(--danger-soft);
-  color: #991b1b;
-  border-color: #fecaca;
+  color: var(--danger-ink);
+  border-color: var(--danger-border);
 }
 
 .alert-success {
   background: var(--success-soft);
-  color: #166534;
-  border-color: #bbf7d0;
+  color: var(--success-ink);
+  border-color: var(--success-border);
 }
 
 .alert-info {
   background: var(--info-soft);
-  color: #1e40af;
-  border-color: #bfdbfe;
+  color: var(--info-ink);
+  border-color: var(--info-border);
 }
 
 .alert-warn {
   background: var(--warn-soft);
   color: var(--warn);
-  border-color: #fde68a;
+  border-color: var(--warn-border);
 }
 
 /* Tables */
@@ -729,7 +807,7 @@ th {
   text-align: left;
   padding: 11px 14px;
   background: var(--surface-2);
-  color: #475569;
+  color: var(--text-soft);
   font-size: 0.72rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -748,7 +826,7 @@ tr:last-child td {
 }
 
 tbody tr:hover {
-  background: #fafcfc;
+  background: var(--table-hover);
 }
 
 .table-actions {
@@ -765,7 +843,7 @@ tbody tr:hover {
   border-radius: var(--radius);
   overflow: hidden;
   border: 1px solid var(--line);
-  background: #dfe8e6;
+  background: var(--map-shell-bg);
 }
 
 .leaflet-map {
@@ -778,7 +856,7 @@ tbody tr:hover {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #e8f0ef;
+  background: var(--map-loading-bg);
   color: var(--muted);
   border-radius: var(--radius);
 }
@@ -794,7 +872,7 @@ tbody tr:hover {
   border-radius: 50% 50% 50% 8px;
   transform: rotate(-45deg);
   background: var(--primary);
-  border: 3px solid #fff;
+  border: 3px solid var(--pin-border);
   box-shadow: 0 4px 12px rgba(15, 31, 46, 0.35);
   display: flex;
   align-items: center;
@@ -803,7 +881,7 @@ tbody tr:hover {
 
 .map-pin span {
   transform: rotate(45deg);
-  color: #fff;
+  color: var(--on-primary);
   font-size: 9.5px;
   font-weight: 800;
   font-family: ui-sans-serif, system-ui, sans-serif;
@@ -815,7 +893,7 @@ tbody tr:hover {
   height: 22px;
   border-radius: 50%;
   transform: none;
-  background: #fff;
+  background: var(--pin-border);
   border: 3px solid var(--primary);
   box-shadow: 0 2px 6px rgba(15, 31, 46, 0.25);
 }
@@ -853,6 +931,36 @@ tbody tr:hover {
 
 .leaflet-popup-content strong {
   font-size: 0.92rem;
+}
+
+.leaflet-container {
+  background: var(--map-shell-bg);
+  font-family: inherit;
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.leaflet-container a.leaflet-popup-close-button {
+  color: var(--muted);
+}
+
+[data-theme='dark'] .leaflet-tile-pane {
+  filter: brightness(0.72) invert(1) hue-rotate(180deg) contrast(0.92) saturate(0.75);
+}
+
+[data-theme='dark'] .leaflet-control-zoom a {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+[data-theme='dark'] .leaflet-control-attribution {
+  background: rgba(10, 17, 32, 0.75);
+  color: var(--muted);
 }
 
 .map-side-list {
@@ -933,7 +1041,7 @@ tbody tr:hover {
   padding: 0 9px;
   border-radius: 8px;
   background: var(--primary);
-  color: #fff;
+  color: var(--on-primary);
   font-weight: 800;
   font-size: 0.82rem;
   letter-spacing: 0.02em;
@@ -978,7 +1086,7 @@ tbody tr:hover {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: #fff;
+  background: var(--timeline-dot-bg);
   border: 2px solid var(--primary);
 }
 
@@ -1096,6 +1204,7 @@ tbody tr:hover {
 .demo-btn {
   border: 1px solid var(--line);
   background: var(--surface-2);
+  color: var(--ink);
   border-radius: 8px;
   padding: 7px 9px;
   font: inherit;
@@ -1148,7 +1257,7 @@ tbody tr:hover {
   gap: 9px;
   padding: 9px 10px;
   border-radius: 9px;
-  color: #334155;
+  color: var(--text-strong);
   font-size: 0.87rem;
   font-weight: 600;
   text-decoration: none;
@@ -1169,7 +1278,7 @@ tbody tr:hover {
   text-align: center;
   padding: 34px 18px;
   color: var(--muted);
-  border: 1px dashed #cbd5e1;
+  border: 1px dashed var(--input-border);
   border-radius: var(--radius);
   background: var(--surface-2);
 }
@@ -1177,7 +1286,7 @@ tbody tr:hover {
 .spinner {
   width: 22px;
   height: 22px;
-  border: 3px solid #dbe4e8;
+  border: 3px solid var(--spinner-track);
   border-top-color: var(--primary);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
@@ -1218,7 +1327,7 @@ tbody tr:hover {
   padding: 2px 8px;
   border-radius: 99px;
   font-size: 0.73rem;
-  color: #475569;
+  color: var(--text-soft);
 }
 
 .bar-row {
@@ -1233,7 +1342,7 @@ tbody tr:hover {
 .bar-track {
   height: 10px;
   border-radius: 99px;
-  background: #e8eef1;
+  background: var(--track-bg);
   overflow: hidden;
 }
 
@@ -1287,7 +1396,7 @@ tbody tr:hover {
 .modal {
   width: 100%;
   max-width: 520px;
-  background: #fff;
+  background: var(--modal-bg);
   border-radius: 16px;
   box-shadow: 0 24px 60px rgba(8, 22, 34, 0.35);
   overflow: hidden;
