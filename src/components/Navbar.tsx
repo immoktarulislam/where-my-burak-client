@@ -7,6 +7,7 @@ import { Bell, BusFront, Heart, LayoutDashboard, LogOut, MapPin, Search, ShieldC
 import { useAuth } from '@/lib/auth-context';
 import { api } from '@/lib/api';
 import { roleLabel } from '@/lib/format';
+import ThemeToggle from '@/components/ThemeToggle';
 
 const publicLinks = [
   { href: '/', label: 'Home', icon: BusFront },
@@ -61,6 +62,7 @@ export default function Navbar() {
           )}
         </nav>
         <div className="nav-actions">
+          <ThemeToggle />
           {user ? (
             <>
               <Link href="/favorites" className="icon-btn" title="Favorites" aria-label="Favorites">
